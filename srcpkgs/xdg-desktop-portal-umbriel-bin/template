@@ -1,8 +1,8 @@
 # Template file for 'xdg-desktop-portal-umbriel-bin'
 pkgname=xdg-desktop-portal-umbriel-bin
-version=0.1.0.git20261126
+version=0.1.0.git20261129
 revision=1
-_commit=da68a4376cd69595ac2fe439ec8c773e3bed0204
+_commit=12a0bdca2d3bfdd0ba837d6e4aaed8d9840ec93a
 build_style=meson
 hostmakedepends="pkg-config dbus"
 makedepends="sdbus-c++-devel pipewire-devel libwaylandpp-devel wayland-protocols
@@ -17,7 +17,7 @@ conflicts="xdg-desktop-portal-umbriel>=0"
 provides="xdg-desktop-portal-umbriel-${version}_${revision}"
 homepage="https://github.com/noctalia-dev/xdg-desktop-portal-umbriel"
 distfiles="${homepage}/archive/${_commit}.tar.gz"
-checksum="818f4bcc808398485db7f7f827b2039c78003a68fa6b454beb4f3c29086748cb"
+checksum="983df49423ab4431e303bc10e094ad4312b9bf224619535a9e639925b6efa97a"
 
 post_install() {
 	vlicense LICENSE
