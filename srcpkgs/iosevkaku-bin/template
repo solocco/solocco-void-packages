@@ -1,5 +1,5 @@
 pkgname=iosevkaku-bin
-version=34.9.1
+version=34.9.2
 revision=1
 depends="font-util"
 short_desc="Iosevka TTF and Nerd Font"
@@ -8,8 +8,8 @@ license="OFL-1.1"
 homepage="https://github.com/solocco/my-fonts"
 distfiles="https://github.com/solocco/my-fonts/releases/download/Iosevka-v${version}/Iosevka-TTF.tar.xz
  https://github.com/solocco/my-fonts/releases/download/Iosevka-v${version}/Iosevka-NerdFont.tar.xz"
-checksum="1e0c099daf1198bbe484142d5edfd9b8f9e955c1c4e18419b2db5bf18de0fd7f
- 2ff016028a2b98e227266a5f46792b327624cc0bb0045e8df2b69b1ef2e0a694"
+checksum="1922434ff27ede188957875d461d4d8b8bcdebbd30b17ff0416796a93d639a72
+ 0265c94677fb1dd2a2a8c62f0a19c50e8f1afd772d2153af1dead9d31fe10dbf"
 font_dirs="/usr/share/fonts/TTF"
 provides="font:monospace-0_1"
  
