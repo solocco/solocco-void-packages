@@ -1,5 +1,5 @@
 pkgname=mayulite-bin
-version=34.9.1
+version=34.9.2
 revision=1
 depends="font-util"
 short_desc="Mayulite TTF and Nerd Font"
@@ -8,8 +8,8 @@ license="OFL-1.1"
 homepage="https://github.com/solocco/my-fonts"
 distfiles="https://github.com/solocco/my-fonts/releases/download/Mayulite-v${version}/Mayulite-TTF.tar.xz
  https://github.com/solocco/my-fonts/releases/download/Mayulite-v${version}/Mayulite-NerdFont.tar.xz"
-checksum="8c24f210a02a5a730858aaf068d41a6c9756b6928bd71a01bdac4b3d6b964191
- c70a4683022dfdb2c077437f09fa8f283c8992dcf0845db77d5d8bd06a0c9d36"
+checksum="552da631ecd414dbb9981b9cf54af93d581516d109ba78e7c5a8e2b21b9b4a43
+ f4a055a7833409a5df242c3508e841dd545c5f5ecb30be1bf26b76f6cdd67bf1"
 font_dirs="/usr/share/fonts/TTF"
  
 do_install() {
