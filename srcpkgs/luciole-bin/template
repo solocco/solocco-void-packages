@@ -1,8 +1,8 @@
 # Template file for 'luciole-bin'
 pkgname=luciole-bin
-version=0.1.0.git20261203
+version=0.1.0.git20261204
 revision=1
-_commit=1c03b705c0a80a6fb34a35d88a26eb8ba1e08bb3
+_commit=0c276c85a07aad54c3bae41800bb303b201f97b0
 build_style=meson
 hostmakedepends="pkg-config"
 makedepends="wayland-devel wayland-protocols MesaLib-devel libglvnd-devel
@@ -20,7 +20,7 @@ conflicts="luciole>=0"
 provides="luciole-${version}_${revision}"
 homepage="https://github.com/noctalia-dev/luciole"
 distfiles="${homepage}/archive/${_commit}.tar.gz"
-checksum="59ed1fdcae26a84aec420347a067a7f68bcad876cf44cc8d0cd4485628f12d3a"
+checksum="a92f13a29d4f66025dfb9806d57a97bdb5ffeb8057c82f854fe472fefec22cf2"
 
 # Patch ini cuma dibutuhin commit lama (lambda `this auto&&` gak punya `this`
 # implisit). Upstream sudah memperbaikinya di commit baru, jadi patch di
