@@ -28,9 +28,3 @@ post_install() {
 	vlicense LICENSE
 	vlicense lib/assets/fonts/tabler-icons-license.txt
 }
-
-luciole-git_package() {
-	depends="${sourcepkg}>=${version}_${revision}"
-	short_desc="Luciole file manager (transitional dummy package)"
-	metapackage=yes
-}
