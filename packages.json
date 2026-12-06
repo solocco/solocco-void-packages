@@ -80,8 +80,8 @@
     {
       "package": "luciole-bin",
       "restricted": false,
-      "build": false,
-      "strategy": "git-commit",
+      "build": true,
+      "strategy": "source-tarball",
       "repo": "noctalia-dev/luciole"
     },
     {

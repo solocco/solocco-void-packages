@@ -186,52 +186,95 @@ source-tarball)
   emit_new_version "$latest_ver"
   ;;
 
-# ============ GIT COMMIT (repo tanpa tag/release, pin ke commit HEAD) ============
-# Template WAJIB punya baris `_commit=<sha>` dan distfiles pakai ${_commit}.
-# Versi = <base>.git<YYYYMMDD> (base diambil dari version sekarang sebelum
-# ".git"). Kalau commit baru jatuh di tanggal yang sama, versi gak berubah,
-# jadi revision di-bump (kalau enggak, xbps gak bakal nganggep ada upgrade).
+# ============ GIT COMMIT (repo tanpa rilis -> pin commit; otomatis pindah ke rilis) ============
+# Mode commit: template punya `_commit=<sha>`, versi = <base>.git<YYYYMMDD>.
+# Mode rilis : template TANPA `_commit=`, ikut GitHub Release terbaru
+#              (distfiles = archive/refs/tags/<tag>.tar.gz, sama kayak source-tarball).
+# Pindah commit -> rilis terjadi sendiri begitu ada release yang versinya
+# (sort -V) LEBIH BESAR dari versi snapshot sekarang. Kalau gak lebih besar
+# (mis. snapshot 0.1.0.git2026... vs rilis 0.1.0), tetap mode commit supaya
+# xbps gak nganggep downgrade. Gak perlu ubah packages.json.
 git-commit)
   branch=$(echo "$PKG_JSON" | jq -r '.branch // "HEAD"')
-
-  commit_json=$(gh_api_soft "repos/${repo}/commits/${branch}")
-  latest_sha=$(echo "$commit_json" | jq -r '.sha // empty' 2>/dev/null)
-  commit_date=$(echo "$commit_json" | jq -r '.commit.committer.date // empty' 2>/dev/null)
-  if [ -z "$latest_sha" ] || [ -z "$commit_date" ]; then
-    echo "Gagal ambil commit terbaru, skip"
-    exit 0
-  fi
-
-  cur_commit=$(grep -m1 '^_commit=' "$template" | cut -d= -f2 | tr -d '"')
   cur_ver=$(current_version)
-  echo "Current: $cur_ver (${cur_commit:0:7}) | Latest: ${latest_sha:0:7}"
 
-  if [ "$latest_sha" = "$cur_commit" ]; then
-    echo "Sudah up to date"
-    exit 0
+  release_tag=$(gh_api_soft "repos/${repo}/releases/latest" | jq -r '.tag_name // empty' 2>/dev/null)
+  release_ver="${release_tag#v}"
+
+  to_release=false
+  if ! grep -q '^_commit=' "$template"; then
+    to_release=true
+    if [ -z "$release_tag" ]; then
+      echo "Mode rilis tapi gagal ambil release terbaru, skip"
+      exit 0
+    fi
+  elif [ -n "$release_tag" ] && [ "$release_ver" != "$cur_ver" ] &&
+    [ "$(printf '%s\n%s\n' "$cur_ver" "$release_ver" | sort -V | tail -1)" = "$release_ver" ]; then
+    echo "Release $release_tag > snapshot $cur_ver -> pindah ke mode rilis"
+    to_release=true
   fi
 
-  base_ver="${cur_ver%%.git*}"
-  latest_ver="${base_ver}.git$(echo "${commit_date%%T*}" | tr -d '-')"
+  if [ "$to_release" = "true" ]; then
+    echo "Current: $cur_ver | Latest release: $release_ver (tag $release_tag)"
+    if [ "$release_ver" = "$cur_ver" ]; then
+      echo "Sudah up to date"
+      exit 0
+    fi
 
-  tarball_url="https://github.com/${repo}/archive/${latest_sha}.tar.gz"
-  if ! new_checksum=$(download_and_checksum "$tarball_url"); then
-    echo "Error: gagal download/hash tarball."
-    exit 1
-  fi
+    tarball_url="https://github.com/${repo}/archive/refs/tags/${release_tag}.tar.gz"
+    if ! new_checksum=$(download_and_checksum "$tarball_url"); then
+      echo "Error: gagal download/hash tarball."
+      exit 1
+    fi
 
-  if [ "$latest_ver" = "$cur_ver" ]; then
-    cur_rev=$(grep -m1 '^revision=' "$template" | cut -d= -f2 | tr -d '"')
-    sed -i "s/^revision=.*/revision=$((cur_rev + 1))/" "$template"
-  else
-    set_version "$latest_ver"
+    tag_prefix="${release_tag%"$release_ver"}"
+    set_version "$release_ver"
     set_revision_1
-  fi
-  sed -i "s/^_commit=.*/_commit=${latest_sha}/" "$template"
-  sed -i "s/^checksum=.*/checksum=\"${new_checksum}\"/" "$template"
+    sed -i '/^_commit=/d' "$template"
+    sed -i "s|^distfiles=.*|distfiles=\"https://github.com/${repo}/archive/refs/tags/${tag_prefix}\${version}.tar.gz\"|" "$template"
+    sed -i "s/^checksum=.*/checksum=\"${new_checksum}\"/" "$template"
 
-  echo "Template updated ke $latest_ver (${latest_sha:0:7})"
-  emit_new_version "$latest_ver"
+    echo "Template updated ke rilis $release_ver"
+    emit_new_version "$release_ver"
+  else
+    commit_json=$(gh_api_soft "repos/${repo}/commits/${branch}")
+    latest_sha=$(echo "$commit_json" | jq -r '.sha // empty' 2>/dev/null)
+    commit_date=$(echo "$commit_json" | jq -r '.commit.committer.date // empty' 2>/dev/null)
+    if [ -z "$latest_sha" ] || [ -z "$commit_date" ]; then
+      echo "Gagal ambil commit terbaru, skip"
+      exit 0
+    fi
+
+    cur_commit=$(grep -m1 '^_commit=' "$template" | cut -d= -f2 | tr -d '"')
+    echo "Current: $cur_ver (${cur_commit:0:7}) | Latest: ${latest_sha:0:7}"
+
+    if [ "$latest_sha" = "$cur_commit" ]; then
+      echo "Sudah up to date"
+      exit 0
+    fi
+
+    base_ver="${cur_ver%%.git*}"
+    latest_ver="${base_ver}.git$(echo "${commit_date%%T*}" | tr -d '-')"
+
+    tarball_url="https://github.com/${repo}/archive/${latest_sha}.tar.gz"
+    if ! new_checksum=$(download_and_checksum "$tarball_url"); then
+      echo "Error: gagal download/hash tarball."
+      exit 1
+    fi
+
+    if [ "$latest_ver" = "$cur_ver" ]; then
+      cur_rev=$(grep -m1 '^revision=' "$template" | cut -d= -f2 | tr -d '"')
+      sed -i "s/^revision=.*/revision=$((cur_rev + 1))/" "$template"
+    else
+      set_version "$latest_ver"
+      set_revision_1
+    fi
+    sed -i "s/^_commit=.*/_commit=${latest_sha}/" "$template"
+    sed -i "s/^checksum=.*/checksum=\"${new_checksum}\"/" "$template"
+
+    echo "Template updated ke $latest_ver (${latest_sha:0:7})"
+    emit_new_version "$latest_ver"
+  fi
   ;;
 
 # ============ GITEA / FORGEJO (host selain GitHub, mis. git.outfoxxed.me) ============
