@@ -210,6 +210,13 @@
       "font": "Fenmono"
     },
     {
+      "package": "omon-font",
+      "restricted": false,
+      "build": true,
+      "strategy": "font",
+      "font": "Omon"
+    },
+    {
       "package": "mangobar",
       "restricted": false,
       "build": false,
