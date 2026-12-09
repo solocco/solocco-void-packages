@@ -1,8 +1,7 @@
 # Template file for 'umbriel-bin'
 pkgname=umbriel-bin
-version=0.1.0.git20261208
+version=1.0.0
 revision=1
-_commit=2b933e2a0261058b45bd7f18da73ed180122065c
 build_style=meson
 hostmakedepends="pkg-config wayland-scanner++"
 makedepends="wlroots0.20-devel wayland-devel libwaylandpp-devel wayland-protocols libxkbcommon-devel
@@ -16,8 +15,8 @@ license="MIT"
 conflicts="umbriel>=0"
 provides="umbriel-${version}_${revision}"
 homepage="https://docs.noctalia.dev/umbriel/"
-distfiles="https://github.com/noctalia-dev/umbriel/archive/${_commit}.tar.gz"
-checksum="dfd03376dd5afc393f1846bd5e287e4830a8ad5294eb0821f022ae84fa88a95a"
+distfiles="https://github.com/noctalia-dev/umbriel/archive/refs/tags/v${version}.tar.gz"
+checksum="d10ef32170a990f06137e2b6854f7990cacb3416b5141367c66a8478fa274e05"
 
 post_install() {
 	vlicense LICENSE
