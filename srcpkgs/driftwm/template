@@ -1,5 +1,5 @@
 pkgname=driftwm
-version=0.22.0
+version=0.22.1
 revision=1
 build_style=cargo
 short_desc="Trackpad-first infinite canvas Wayland compositor"
@@ -9,7 +9,7 @@ homepage="https://github.com/malbiruk/driftwm"
 depends="libdisplay-info libinput seatd mesa libxkbcommon libudev"
 hostmakedepends="cargo pkg-config libudev-devel libseat-devel libdisplay-info-devel libinput-devel libxkbcommon-devel libgbm-devel"
 distfiles="https://github.com/malbiruk/driftwm/archive/refs/tags/v${version}.tar.gz"
-checksum=9734332d4a38c687995dfdefd30571ec9320eb88b16c7394f01c3de0aad120f2
+checksum=99934fcea1c12b1dc95c6438fd21d3c0161193e65d22b9fdfb66b87f40836802
 
 post_patch() {
 	cargo generate-lockfile
