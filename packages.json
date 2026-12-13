@@ -85,6 +85,13 @@
       "repo": "noctalia-dev/luciole"
     },
     {
+      "package": "niri-bin",
+      "restricted": false,
+      "build": true,
+      "strategy": "source-tarball",
+      "repo": "niri-wm/niri"
+    },
+    {
       "package": "yazi-bin",
       "restricted": false,
       "build": true,
