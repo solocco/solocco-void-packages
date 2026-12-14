@@ -236,7 +236,7 @@
       "restricted": false,
       "build": true,
       "strategy": "source-tarball",
-      "repo": "pamanloki/flavours"
+      "repo": "solocco/flavours"
     },
     {
       "package": "pcsx2",

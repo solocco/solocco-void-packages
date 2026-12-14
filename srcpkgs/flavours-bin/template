@@ -1,6 +1,6 @@
 # Template file for 'flavours-bin'
 pkgname=flavours-bin
-version=0.9.0
+version=0.10.0
 revision=1
 build_style=cargo
 build_helper=qemu
@@ -10,7 +10,7 @@ license="MIT"
 homepage="https://github.com/solocco/flavours"
 changelog="https://raw.githubusercontent.com/solocco/flavours/master/CHANGELOG.md"
 distfiles="https://github.com/solocco/flavours/archive/refs/tags/v${version}.tar.gz"
-checksum=c75d2805f1557e11cdadd3bf8e082bec2585329735302820b511beeeff0fe137
+checksum=47092954912f2ab18eff7c54e9df9df8f25c8d77335ec501cd0cf763092d2694
 
 post_build() {
 	FLAVOURS="target/${RUST_TARGET}/release/flavours"
