@@ -234,7 +234,7 @@
     {
       "package": "flavours-bin",
       "restricted": false,
-      "build": false,
+      "build": true,
       "strategy": "source-tarball",
       "repo": "pamanloki/flavours"
     },
