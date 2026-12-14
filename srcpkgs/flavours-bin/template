@@ -1,16 +1,16 @@
 # Template file for 'flavours-bin'
 pkgname=flavours-bin
-version=0.9.0
+version=0.10.0
 revision=1
 build_style=cargo
 build_helper=qemu
 short_desc="Simple and easy cli to build and use base16 schemes"
-maintainer="solocoo"
+maintainer="solocco <solocco@users.noreply.github.com>"
 license="MIT"
-homepage="https://github.com/pamanloki/flavours"
-changelog="https://raw.githubusercontent.com/pamanloki/flavours/master/CHANGELOG.md"
-distfiles=https://github.com/pamanloki/flavours/archive/refs/tags/v${version}.tar.gz
-checksum=c75d2805f1557e11cdadd3bf8e082bec2585329735302820b511beeeff0fe137
+homepage="https://github.com/solocco/flavours"
+changelog="https://raw.githubusercontent.com/solocco/flavours/master/CHANGELOG.md"
+distfiles="https://github.com/solocco/flavours/archive/refs/tags/v${version}.tar.gz"
+checksum=47092954912f2ab18eff7c54e9df9df8f25c8d77335ec501cd0cf763092d2694
 
 post_build() {
 	FLAVOURS="target/${RUST_TARGET}/release/flavours"
@@ -20,9 +20,9 @@ post_build() {
 }
 
 post_install() {
-	vcompletion flavours.bash bash
-	vcompletion flavours.zsh zsh
-	vcompletion flavours.fish fish
+	vcompletion flavours.bash bash flavours
+	vcompletion flavours.zsh zsh flavours
+	vcompletion flavours.fish fish flavours
 
 	vlicense LICENSE
 	vdoc README.md
