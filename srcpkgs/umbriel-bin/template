@@ -1,6 +1,6 @@
 # Template file for 'umbriel-bin'
 pkgname=umbriel-bin
-version=1.0.0
+version=1.1.0
 revision=1
 build_style=meson
 hostmakedepends="pkg-config wayland-scanner++"
@@ -16,7 +16,7 @@ conflicts="umbriel>=0"
 provides="umbriel-${version}_${revision}"
 homepage="https://docs.noctalia.dev/umbriel/"
 distfiles="https://github.com/noctalia-dev/umbriel/archive/refs/tags/v${version}.tar.gz"
-checksum="d10ef32170a990f06137e2b6854f7990cacb3416b5141367c66a8478fa274e05"
+checksum="b1032404060f4c0d5e783ac0bf3acde70e0f49a2f67c85c3b998cdbad230d13c"
 
 post_install() {
 	vlicense LICENSE
