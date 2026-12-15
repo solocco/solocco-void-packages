@@ -8,8 +8,8 @@ license="OFL-1.1"
 homepage="https://github.com/solocco/my-fonts"
 distfiles="https://github.com/solocco/my-fonts/releases/download/Omon-v${version}/Omon-TTF.tar.xz
  https://github.com/solocco/my-fonts/releases/download/Omon-v${version}/Omon-NerdFont.tar.xz"
-checksum="feed3da4823e1a7cdf33979b85d80dccda465bc089ef768a6013fa6ac909f006
- fb0c68d32c87593e9703a286861def7d8dab12fbb5005c15598e4878edae2b4c"
+checksum="bd3749784ee929b282ed89c9ee453f513ccbcf87d3a00a2d16d8d4babbdfd41b
+ 7c0b14fc26cfdc1fccd38fad6f841a7fc44aedbc254dd84dcb41385e330b9412"
 font_dirs="/usr/share/fonts/TTF"
 provides="font:monospace-0_1"
  
