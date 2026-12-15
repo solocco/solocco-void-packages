@@ -66,14 +66,14 @@
     {
       "package": "umbriel-bin",
       "restricted": false,
-      "build": false,
+      "build": true,
       "strategy": "git-commit",
       "repo": "noctalia-dev/umbriel"
     },
     {
       "package": "xdg-desktop-portal-umbriel-bin",
       "restricted": false,
-      "build": false,
+      "build": true,
       "strategy": "git-commit",
       "repo": "noctalia-dev/xdg-desktop-portal-umbriel"
     },
