@@ -352,6 +352,12 @@ binary-asset)
     dl_path="${latest_ver}"
   fi
   download_url="https://github.com/${repo}/releases/download/${dl_path}/${asset_name}"
+  # Opsional: "download_url" di packages.json menimpa URL GitHub (buat upstream
+  # yang cuma host binary di server sendiri). Versi tetap dari releases/latest.
+  custom_url=$(echo "$PKG_JSON" | jq -r '.download_url // empty')
+  if [ -n "$custom_url" ]; then
+    download_url="${custom_url//\{version\}/$latest_ver}"
+  fi
 
   echo "Fetching checksum from: $download_url"
   if ! checksum=$(download_and_checksum "$download_url"); then

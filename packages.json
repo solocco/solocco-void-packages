@@ -251,9 +251,8 @@
       "build": true,
       "strategy": "binary-asset",
       "repo": "telegramdesktop/tdesktop",
-      "asset": "tsetup.{version}.tar.xz",
       "quoted_checksum": false,
-      "url_v_prefix": true
+      "download_url": "https://updates.tdesktop.com/tlinux/tsetup.{version}.tar.xz"
     },
     {
       "package": "Tela-circle-icon-theme",
