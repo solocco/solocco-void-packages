@@ -26,11 +26,16 @@ do_install() {
 
 	vmkdir "opt/${pkgname}"
 	vcopy "${srcdir}/Telegram" "opt/${pkgname}"
-	vcopy "${srcdir}/Updater" "opt/${pkgname}"
+	# Updater sengaja tidak di-install: update dikelola xbps, bukan app.
 
-	# Symlink binary utama ke PATH.
+	# Wrapper di PATH. -externalupdater mematikan auto-update bawaan Telegram
+	# (dan notifikasi "update available"); versi dikelola lewat template.
 	vmkdir usr/bin
-	ln -sf "/opt/${pkgname}/Telegram" "${DESTDIR}/usr/bin/telegram-desktop"
+	cat > "${DESTDIR}/usr/bin/telegram-desktop" <<-EOF
+		#!/bin/sh
+		exec /opt/${pkgname}/Telegram -externalupdater "\$@"
+	EOF
+	chmod 755 "${DESTDIR}/usr/bin/telegram-desktop"
 
 	# Desktop entry + ikon (tidak ikut dalam tarball rilis).
 	vinstall "${FILESDIR}/telegram-desktop.desktop" 0644 usr/share/applications
