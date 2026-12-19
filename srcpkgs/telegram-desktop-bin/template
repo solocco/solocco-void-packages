@@ -1,6 +1,6 @@
 # Template file for 'telegram-desktop-bin'
 pkgname=telegram-desktop-bin
-version=7.2.5
+version=7.5.3
 revision=1
 archs="x86_64"
 depends="desktop-file-utils hicolor-icon-theme xdg-utils ca-certificates"
@@ -12,7 +12,7 @@ changelog="https://github.com/telegramdesktop/tdesktop/releases"
 # Tarball Linux resmi di-host di td.telegram.org (GitHub Releases dan
 # updates.tdesktop.com sudah tidak menyediakan versi baru).
 distfiles="https://td.telegram.org/linux-x64/td-setup-linux-x64-${version}.tar.xz"
-checksum=4f44bf31589ebe5c29621f01091367b192661e7933e2c3551b7820e6dfa061c0
+checksum="41e235af345d56fc4196c83710d7dc1fc1b3297a56731c04c26ff5599bc916a5"
 # Binary rilis resmi sudah di-strip; jangan diproses ulang.
 nostrip=yes
 
