@@ -252,7 +252,7 @@
       "strategy": "binary-asset",
       "repo": "telegramdesktop/tdesktop",
       "quoted_checksum": false,
-      "download_url": "https://updates.tdesktop.com/tlinux/tsetup.{version}.tar.xz"
+      "redirect_url": "https://telegram.org/dl/desktop/linux"
     },
     {
       "package": "Tela-circle-icon-theme",

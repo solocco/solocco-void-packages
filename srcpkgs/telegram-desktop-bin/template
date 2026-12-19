@@ -9,9 +9,9 @@ maintainer="solocco"
 license="GPL-3.0-or-later, OpenSSL"
 homepage="https://desktop.telegram.org/"
 changelog="https://github.com/telegramdesktop/tdesktop/releases"
-# GitHub Releases berhenti menyertakan tsetup.*.tar.xz setelah 7.2.5; tarball
-# Linux resmi di-host di updates.tdesktop.com.
-distfiles="https://updates.tdesktop.com/tlinux/tsetup.${version}.tar.xz"
+# Tarball Linux resmi di-host di td.telegram.org (GitHub Releases dan
+# updates.tdesktop.com sudah tidak menyediakan versi baru).
+distfiles="https://td.telegram.org/linux-x64/td-setup-linux-x64-${version}.tar.xz"
 checksum=4f44bf31589ebe5c29621f01091367b192661e7933e2c3551b7820e6dfa061c0
 # Binary rilis resmi sudah di-strip; jangan diproses ulang.
 nostrip=yes

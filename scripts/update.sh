@@ -331,12 +331,23 @@ binary-asset)
   url_v_prefix=$(echo "$PKG_JSON" | jq -r '.url_v_prefix // false')
   quoted=$(echo "$PKG_JSON" | jq -r '.quoted_checksum // true')
 
-  latest_tag=$(gh_api_soft "repos/${repo}/releases/latest" | jq -r '.tag_name // empty')
-  if [ -z "$latest_tag" ]; then
+  # Opsional: "redirect_url" di packages.json = link unduhan resmi yang selalu
+  # redirect ke file terbaru (mis. telegram.org/dl/desktop/linux). Versi dan URL
+  # unduhan diambil dari hasil redirect, bukan dari GitHub Releases.
+  redirect_url=$(echo "$PKG_JSON" | jq -r '.redirect_url // empty')
+  resolved_url=""
+  if [ -n "$redirect_url" ]; then
+    resolved_url=$(curl -sIL -f -o /dev/null -w '%{url_effective}' "$redirect_url" || true)
+    latest_ver=$(basename "$resolved_url" | grep -oE '[0-9]+(\.[0-9]+)+' | tail -1 || true)
+    latest_tag="v${latest_ver}"
+  else
+    latest_tag=$(gh_api_soft "repos/${repo}/releases/latest" | jq -r '.tag_name // empty')
+    latest_ver="${latest_tag#v}"
+  fi
+  if [ -z "$latest_ver" ]; then
     echo "Gagal ambil versi terbaru, skip"
     exit 0
   fi
-  latest_ver="${latest_tag#v}"
   cur_ver=$(current_version)
   echo "Current: $cur_ver | Latest: $latest_ver"
 
@@ -352,11 +363,8 @@ binary-asset)
     dl_path="${latest_ver}"
   fi
   download_url="https://github.com/${repo}/releases/download/${dl_path}/${asset_name}"
-  # Opsional: "download_url" di packages.json menimpa URL GitHub (buat upstream
-  # yang cuma host binary di server sendiri). Versi tetap dari releases/latest.
-  custom_url=$(echo "$PKG_JSON" | jq -r '.download_url // empty')
-  if [ -n "$custom_url" ]; then
-    download_url="${custom_url//\{version\}/$latest_ver}"
+  if [ -n "$resolved_url" ]; then
+    download_url="$resolved_url"
   fi
 
   echo "Fetching checksum from: $download_url"
