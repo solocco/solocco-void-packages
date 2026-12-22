@@ -1,5 +1,5 @@
-# Template file for 'helium-browser'
-pkgname=helium-browser
+# Template file for 'helium-browser-bin'
+pkgname=helium-browser-bin
 version=0.23.4.1
 revision=1
 archs="x86_64"
