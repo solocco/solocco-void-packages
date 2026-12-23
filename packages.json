@@ -33,6 +33,16 @@
       "strategy": "brave"
     },
     {
+      "package": "ardia-bin",
+      "restricted": false,
+      "build": true,
+      "strategy": "binary-asset",
+      "repo": "ardia-browser/ardia",
+      "asset": "Ardia-{version}-linux-x64.tar.xz",
+      "quoted_checksum": true,
+      "url_v_prefix": true
+    },
+    {
       "package": "driftwm",
       "restricted": false,
       "build": false,

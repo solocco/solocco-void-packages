@@ -1,0 +1,38 @@
+# Template file for 'ardia-bin'
+pkgname=ardia-bin
+version=0.2.52
+revision=1
+archs="x86_64"
+depends="bash bubblewrap gtk+3 hicolor-icon-theme liberation-fonts-ttf libpulseaudio
+ polkit xdg-utils"
+short_desc="Chromium-based browser with Arc's sidebar and Dia's polish (prebuilt)"
+maintainer="solocco"
+license="GPL-3.0-only"
+homepage="https://ardia.dev"
+changelog="https://github.com/ardia-browser/ardia/releases"
+distfiles="https://github.com/ardia-browser/ardia/releases/download/v${version}/Ardia-${version}-linux-x64.tar.xz"
+checksum="e0cd7236df2c0fb97c758a1a8fb88cbef0be6418cd801cb9b13492346a9b4414"
+nostrip=yes
+conflicts="ardia>=0"
+provides="ardia-${version}_${revision}"
+# Shim Qt cuma dipakai buat integrasi tema Qt (dlopen); jangan tarik qt5/qt6.
+skiprdeps="/usr/lib/ardia/libqt5_shim.so /usr/lib/ardia/libqt6_shim.so"
+
+if [ "$XBPS_TARGET_LIBC" = musl ]; then
+	broken="prebuilt glibc binary"
+fi
+
+do_install() {
+	# Installer resmi dari tarball (tarball punya 1 folder induk "ardia/",
+	# sudah di-strip xbps-src, jadi install.sh ada di wrksrc).
+	bash ./install.sh --prefix /usr --destdir "${DESTDIR}"
+
+	# Sandbox setuid, sama seperti PKGBUILD resmi.
+	chmod 4755 "${DESTDIR}/usr/lib/ardia/chrome-sandbox"
+
+	# Update dikelola xbps, bukan app: buang aksi polkit "update" supaya
+	# ardia-update melapor "unsupported" dan app tidak menimpa /usr/lib/ardia
+	# sebagai root lewat pkexec.
+	sed -i '/<action id="dev.ardia.linux.update">/,/<\/action>/d' \
+		"${DESTDIR}/usr/share/polkit-1/actions/dev.ardia.linux.policy"
+}
