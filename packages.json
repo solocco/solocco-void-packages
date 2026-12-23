@@ -28,7 +28,7 @@
     },
     {
       "package": "brave-origin-bin",
-      "restricted": true,
+      "restricted": false,
       "build": true,
       "strategy": "brave"
     },
