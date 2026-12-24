@@ -1,6 +1,6 @@
 # Template file for 'wordcraft-bin'
 pkgname=wordcraft-bin
-version=0.21.0
+version=0.22.0
 revision=1
 archs="x86_64"
 _name=wordcraft-${version}-linux-x86_64
@@ -13,7 +13,7 @@ maintainer="pharacox <solocco@users.noreply.github.com>"
 license="MIT OR Apache-2.0"
 homepage="https://github.com/storytold/wordcraft"
 distfiles="${homepage}/releases/download/v${version}/${_name}.tar.gz"
-checksum="c2528a92a18eed37bd19439323cf86fb67d05088b5c9ef925a5105c2e9b5dde7"
+checksum="44e619c10939af38dc94b10a5092f3d427899b1dafad6119a5b82aea800d6293"
 conflicts="wordcraft"
 nostrip=yes # prebuilt, already stripped upstream
 
