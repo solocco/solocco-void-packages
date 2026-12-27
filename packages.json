@@ -35,7 +35,7 @@
     {
       "package": "ardia-bin",
       "restricted": false,
-      "build": false,
+      "build": true,
       "strategy": "binary-asset",
       "repo": "ardia-browser/ardia",
       "asset": "Ardia-{version}-linux-x64.tar.xz",
