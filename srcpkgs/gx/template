@@ -1,0 +1,18 @@
+# Template file for 'gx'
+pkgname=gx
+version=0.7.3
+revision=1
+build_style=cargo
+depends="git openssh"
+short_desc="Small, friendly git TUI with account switching"
+maintainer="solocco <solocco@atomicmail.io>"
+license="MIT"
+homepage="https://github.com/pamanloki/gx"
+changelog="https://github.com/pamanloki/gx/releases"
+distfiles="https://github.com/pamanloki/gx/archive/refs/tags/${version}.tar.gz"
+checksum=b1ca93e558d8fe399972fa10272aa6cf576b56cc0b04c3a284781357524102cf
+
+post_install() {
+	vlicense LICENSE
+	vdoc README.md
+}

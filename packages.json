@@ -376,6 +376,20 @@
       "asset": "pdfcraft-{version}-linux-x86_64.tar.gz",
       "quoted_checksum": false,
       "url_v_prefix": true
+    },
+    {
+      "package": "gx",
+      "restricted": false,
+      "build": true,
+      "strategy": "source-tarball",
+      "repo": "pamanloki/gx"
+    },
+    {
+      "package": "vx",
+      "restricted": false,
+      "build": true,
+      "strategy": "source-tarball",
+      "repo": "pamanloki/vx"
     }
   ]
 }

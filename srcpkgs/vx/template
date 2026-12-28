@@ -1,0 +1,19 @@
+# Template file for 'vx'
+pkgname=vx
+version=1.0.0
+revision=1
+build_style=cargo
+short_desc="Small, friendly front-end for XBPS"
+maintainer="solocco <solocco@atomicmail.io>"
+license="MIT"
+homepage="https://github.com/pamanloki/vx"
+changelog="https://github.com/pamanloki/vx/releases"
+distfiles="https://github.com/pamanloki/vx/archive/refs/tags/${version}.tar.gz"
+checksum=706adcfefa5d4a478b7e98d4c72c03753b31669c60dae96218f20bece83b6c83
+
+post_install() {
+	vcompletion shell/bash.sh bash
+	vinstall shell/nushell.nu 644 usr/share/vx vx.nu
+	vlicense LICENSE
+	vdoc README.md
+}
