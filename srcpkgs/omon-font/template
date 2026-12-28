@@ -1,6 +1,6 @@
 pkgname=omon-font
-version=34.9.2
-revision=3
+version=34.10.0
+revision=1
 depends="font-util"
 short_desc="Omon TTF and Nerd Font"
 maintainer="solocco"
@@ -8,8 +8,8 @@ license="OFL-1.1"
 homepage="https://github.com/solocco/my-fonts"
 distfiles="https://github.com/solocco/my-fonts/releases/download/Omon-v${version}/Omon-TTF.tar.xz
  https://github.com/solocco/my-fonts/releases/download/Omon-v${version}/Omon-NerdFont.tar.xz"
-checksum="647b8e07011f660f9c85020df774e3938986420f11f1ad027aa19c81f1f50b1d
- ee5424811c1ece0e51a57d7409abdd3ffff5f2326404795939265a1fbefc8361"
+checksum="400c2879c0138db564553c0cc2fa3d97113fd03c053423ca568a82c7f1a016bd
+ a03c423ea8796467e13e552a539baeeec8cf9b3ebc75098b7cc65e7e0caf6a5f"
 font_dirs="/usr/share/fonts/TTF"
 provides="font:monospace-0_1"
  
