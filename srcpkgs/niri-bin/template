@@ -1,6 +1,6 @@
 # Template file for 'niri-bin'
 pkgname=niri-bin
-version=26.04
+version=26.12
 revision=1
 build_style=cargo
 build_helper="qemu"
@@ -20,7 +20,7 @@ provides="niri-${version}_${revision}"
 homepage="https://niri-wm.github.io/niri/"
 changelog="https://github.com/niri-wm/niri/releases"
 distfiles="https://github.com/niri-wm/niri/archive/refs/tags/v${version}.tar.gz"
-checksum=134c602d8e0d53413a52d6cd58f9ce7e79a07d03288ee0a51ba1abd5db1b1ad9
+checksum=5f569b775f50b1962c910d24009886977ee53cfd71b484a9cf43fe7ae59e1faf
 
 pre_check() {
 	export XDG_RUNTIME_DIR=$(mktemp -d "$wrksrc/runtime.XXXXXX")
