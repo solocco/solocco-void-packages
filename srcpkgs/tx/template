@@ -1,0 +1,19 @@
+# Template file for 'tx'
+pkgname=tx
+version=0.3.0
+revision=1
+build_style=cargo
+depends="flavours-bin ImageMagick"
+short_desc="Theme and wallpaper picker TUI for Flavours"
+maintainer="solocco <solocco@atomicmail.io>"
+license="MIT"
+homepage="https://github.com/pamanloki/tx"
+changelog="https://github.com/pamanloki/tx/releases"
+distfiles="https://github.com/pamanloki/tx/archive/refs/tags/${version}.tar.gz"
+checksum=15ae5e3b3d63ce5f951af002bb0375134dedcc537df8952c1f030d4b9322b5a1
+
+post_install() {
+	vinstall hook.sh 755 usr/share/tx
+	vlicense LICENSE
+	vdoc README.md
+}

@@ -1,0 +1,17 @@
+# Template file for 'sxu'
+pkgname=sxu
+version=0.1.0
+revision=1
+build_style=cargo
+short_desc="Small TUI for runit services"
+maintainer="solocco <solocco@atomicmail.io>"
+license="MIT"
+homepage="https://github.com/pamanloki/sxu"
+changelog="https://github.com/pamanloki/sxu/releases"
+distfiles="https://github.com/pamanloki/sxu/archive/refs/tags/${version}.tar.gz"
+checksum=83e65714edd057a3d2d1beef9cda21ab95cb6f4bc89b1b16a7c9b8e767315170
+
+post_install() {
+	vlicense LICENSE
+	vdoc README.md
+}

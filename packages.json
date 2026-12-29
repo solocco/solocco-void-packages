@@ -390,6 +390,20 @@
       "build": true,
       "strategy": "source-tarball",
       "repo": "pamanloki/vx"
+    },
+    {
+      "package": "tx",
+      "restricted": false,
+      "build": true,
+      "strategy": "source-tarball",
+      "repo": "pamanloki/tx"
+    },
+    {
+      "package": "sxu",
+      "restricted": false,
+      "build": true,
+      "strategy": "source-tarball",
+      "repo": "pamanloki/sxu"
     }
   ]
 }

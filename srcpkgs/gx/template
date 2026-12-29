@@ -1,6 +1,6 @@
 # Template file for 'gx'
 pkgname=gx
-version=0.8.0
+version=0.9.0
 revision=1
 build_style=cargo
 depends="git openssh"
@@ -10,7 +10,7 @@ license="MIT"
 homepage="https://github.com/pamanloki/gx"
 changelog="https://github.com/pamanloki/gx/releases"
 distfiles="https://github.com/pamanloki/gx/archive/refs/tags/${version}.tar.gz"
-checksum=86fdef2264ef9c35dc53499e20fd1e1bb2d0daf4bdb8faf25d057712b9a7bd76
+checksum=7aa89083e914bb8e4fb3b7f48927abc2c821315150100d9336422de4983f9634
 
 post_install() {
 	vlicense LICENSE
