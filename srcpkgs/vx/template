@@ -1,6 +1,6 @@
 # Template file for 'vx'
 pkgname=vx
-version=1.2.2
+version=2.0.0
 revision=1
 build_style=cargo
 short_desc="Small, friendly front-end for XBPS"
@@ -9,7 +9,7 @@ license="MIT"
 homepage="https://github.com/pamanloki/vx"
 changelog="https://github.com/pamanloki/vx/releases"
 distfiles="https://github.com/pamanloki/vx/archive/refs/tags/${version}.tar.gz"
-checksum=f9442cede7f067f40ca9d84a34a671485fce82e9cdba1525b8ab4b38fbe4ecdf
+checksum=1a417bf8315a790d02d25021d800c88951645c9d26736fcfdd6fec5ad0fcaa54
 
 post_install() {
 	vcompletion shell/bash.sh bash
