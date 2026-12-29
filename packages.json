@@ -1,38 +1,6 @@
 {
   "packages": [
     {
-      "package": "zen-browser-bin",
-      "restricted": false,
-      "build": false,
-      "strategy": "binary-asset",
-      "repo": "zen-browser/desktop",
-      "asset": "zen.linux-x86_64.tar.xz",
-      "quoted_checksum": true,
-      "url_v_prefix": false
-    },
-    {
-      "package": "google-chrome-bin",
-      "restricted": true,
-      "build": true,
-      "strategy": "chrome"
-    },
-    {
-      "package": "helium-browser-bin",
-      "restricted": false,
-      "build": true,
-      "strategy": "binary-asset",
-      "repo": "imputnet/helium-linux",
-      "asset": "helium-{version}-x86_64_linux.tar.xz",
-      "quoted_checksum": true,
-      "url_v_prefix": false
-    },
-    {
-      "package": "brave-origin-bin",
-      "restricted": true,
-      "build": false,
-      "strategy": "brave"
-    },
-    {
       "package": "ardia-bin",
       "restricted": false,
       "build": false,
@@ -40,239 +8,8 @@
       "repo": "ardia-browser/ardia",
       "asset": "Ardia-{version}-linux-x64.tar.xz",
       "quoted_checksum": true,
-      "url_v_prefix": true
-    },
-    {
-      "package": "driftwm",
-      "restricted": false,
-      "build": false,
-      "strategy": "source-tarball",
-      "repo": "malbiruk/driftwm",
-      "fallback_tags": true
-    },
-    {
-      "package": "superfile",
-      "restricted": false,
-      "build": false,
-      "strategy": "source-tarball",
-      "repo": "yorukot/superfile"
-    },
-    {
-      "package": "nushell-bin",
-      "restricted": false,
-      "build": true,
-      "strategy": "source-tarball",
-      "repo": "nushell/nushell"
-    },
-    {
-      "package": "noctalia-bin",
-      "restricted": false,
-      "build": false,
-      "strategy": "source-tarball",
-      "repo": "noctalia-dev/noctalia",
-      "dash_strip": true,
-      "set_tag_var": true
-    },
-    {
-      "package": "umbriel-bin",
-      "restricted": false,
-      "build": true,
-      "strategy": "git-commit",
-      "repo": "noctalia-dev/umbriel"
-    },
-    {
-      "package": "xdg-desktop-portal-umbriel-bin",
-      "restricted": false,
-      "build": true,
-      "strategy": "git-commit",
-      "repo": "noctalia-dev/xdg-desktop-portal-umbriel"
-    },
-    {
-      "package": "luciole-bin",
-      "restricted": false,
-      "build": true,
-      "strategy": "source-tarball",
-      "repo": "noctalia-dev/luciole"
-    },
-    {
-      "package": "niri-bin",
-      "restricted": false,
-      "build": true,
-      "strategy": "source-tarball",
-      "repo": "niri-wm/niri"
-    },
-    {
-      "package": "yazi-bin",
-      "restricted": false,
-      "build": true,
-      "strategy": "binary-asset",
-      "repo": "sxyazi/yazi",
-      "asset": "yazi-x86_64-unknown-linux-gnu.zip",
-      "quoted_checksum": false,
-      "url_v_prefix": true
-    },
-    {
-      "package": "iosevkaku-bin",
-      "restricted": false,
-      "build": true,
-      "strategy": "font",
-      "font": "Iosevka"
-    },
-    {
-      "package": "ioskeley-bin",
-      "restricted": false,
-      "build": false,
-      "strategy": "font",
-      "font": "IoskeleyMono"
-    },
-    {
-      "package": "cidmono-bin",
-      "restricted": false,
-      "build": false,
-      "strategy": "font",
-      "font": "CidMono"
-    },
-    {
-      "package": "piemono-bin",
-      "restricted": false,
-      "build": false,
-      "strategy": "font",
-      "font": "PieMono"
-    },
-    {
-      "package": "mayucode-bin",
-      "restricted": false,
-      "build": false,
-      "strategy": "font",
-      "font": "MayuCode"
-    },
-    {
-      "package": "mayulite-bin",
-      "restricted": false,
-      "build": false,
-      "strategy": "font",
-      "font": "Mayulite"
-    },
-    {
-      "package": "runesevka-bin",
-      "restricted": false,
-      "build": false,
-      "strategy": "font",
-      "font": "Runesevka"
-    },
-    {
-      "package": "scenefx",
-      "restricted": false,
-      "build": true,
-      "strategy": "source-tarball",
-      "repo": "wlrfx/scenefx"
-    },
-    {
-      "package": "mangowm",
-      "restricted": false,
-      "build": false,
-      "strategy": "source-tarball",
-      "repo": "mangowm/mango"
-    },
-    {
-      "package": "onlyoffice",
-      "restricted": true,
-      "build": false,
-      "strategy": "binary-asset",
-      "repo": "ONLYOFFICE/DesktopEditors",
-      "asset": "DesktopEditors-x86_64.AppImage",
-      "quoted_checksum": true,
-      "url_v_prefix": true
-    },
-    {
-      "package": "msttcorefonts",
-      "restricted": true,
-      "build": false,
-      "strategy": "static"
-    },
-    {
-      "package": "mayuri-bin",
-      "restricted": false,
-      "build": false,
-      "strategy": "font",
-      "font": "Mayuri"
-    },
-    {
-      "package": "mayuson-bin",
-      "restricted": false,
-      "build": false,
-      "strategy": "font",
-      "font": "Mayuson"
-    },
-    {
-      "package": "jetsevka-bin",
-      "restricted": false,
-      "build": false,
-      "strategy": "font",
-      "font": "Jetsevka"
-    },
-    {
-      "package": "scroll",
-      "restricted": false,
-      "build": false,
-      "strategy": "source-tarball",
-      "repo": "dawsers/scroll",
-      "fallback_tags": true
-    },
-    {
-      "package": "fenmono-font",
-      "restricted": false,
-      "build": false,
-      "strategy": "font",
-      "font": "Fenmono"
-    },
-    {
-      "package": "omon-font",
-      "restricted": false,
-      "build": true,
-      "strategy": "font",
-      "font": "Omon"
-    },
-    {
-      "package": "mangobar",
-      "restricted": false,
-      "build": false,
-      "strategy": "source-tarball",
-      "repo": "mangowm/mangobar",
-      "fallback_tags": true
-    },
-    {
-      "package": "flavours-bin",
-      "restricted": false,
-      "build": true,
-      "strategy": "source-tarball",
-      "repo": "solocco/flavours"
-    },
-    {
-      "package": "pcsx2",
-      "restricted": false,
-      "build": true,
-      "strategy": "source-tarball",
-      "repo": "PCSX2/pcsx2"
-    },
-    {
-      "package": "telegram-desktop-bin",
-      "restricted": false,
-      "build": true,
-      "strategy": "binary-asset",
-      "repo": "telegramdesktop/tdesktop",
-      "quoted_checksum": false,
-      "redirect_url": "https://telegram.org/dl/desktop/linux"
-    },
-    {
-      "package": "Tela-circle-icon-theme",
-      "restricted": false,
-      "build": false,
-      "strategy": "source-tarball",
-      "repo": "vinceliuice/Tela-circle-icon-theme",
-      "fallback_tags": true,
-      "dash_strip": true,
-      "set_tag_var": true
+      "url_v_prefix": true,
+      "tag_pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+$"
     },
     {
       "package": "bibata-cursor-theme",
@@ -285,40 +22,10 @@
       "url_v_prefix": true
     },
     {
-      "package": "swayfx-bin",
-      "restricted": false,
-      "build": true,
-      "strategy": "source-tarball",
-      "repo": "WillPower3309/swayfx",
-      "override_of": "swayfx"
-    },
-    {
-      "package": "quickshell-bin",
-      "restricted": false,
+      "package": "brave-origin-bin",
+      "restricted": true,
       "build": false,
-      "strategy": "gitea",
-      "host": "git.outfoxxed.me",
-      "repo": "quickshell/quickshell"
-    },
-    {
-      "package": "MacTahoe-icon-theme",
-      "restricted": false,
-      "build": false,
-      "strategy": "source-tarball",
-      "repo": "vinceliuice/MacTahoe-icon-theme",
-      "fallback_tags": true,
-      "dash_strip": true,
-      "set_tag_var": true
-    },
-    {
-      "package": "WhiteSur-icon-theme",
-      "restricted": false,
-      "build": false,
-      "strategy": "source-tarball",
-      "repo": "vinceliuice/WhiteSur-icon-theme",
-      "fallback_tags": true,
-      "dash_strip": true,
-      "set_tag_var": true
+      "strategy": "brave"
     },
     {
       "package": "Colloid-icon-theme",
@@ -331,21 +38,35 @@
       "set_tag_var": true
     },
     {
-      "package": "firax-font",
-      "restricted": false,
-      "build": false,
-      "strategy": "font",
-      "font": "Firax"
-    },
-    {
-      "package": "wordcraft-bin",
+      "package": "deckcraft-bin",
       "restricted": false,
       "build": true,
       "strategy": "binary-asset",
-      "repo": "storytold/wordcraft",
-      "asset": "wordcraft-{version}-linux-x86_64.tar.gz",
+      "repo": "storytold/deckcraft",
+      "asset": "deckcraft-{version}-linux-x86_64.tar.gz",
       "quoted_checksum": false,
       "url_v_prefix": true
+    },
+    {
+      "package": "driftwm",
+      "restricted": false,
+      "build": false,
+      "strategy": "source-tarball",
+      "repo": "malbiruk/driftwm",
+      "fallback_tags": true
+    },
+    {
+      "package": "flavours-bin",
+      "restricted": false,
+      "build": true,
+      "strategy": "source-tarball",
+      "repo": "solocco/flavours"
+    },
+    {
+      "package": "google-chrome-bin",
+      "restricted": true,
+      "build": true,
+      "strategy": "chrome"
     },
     {
       "package": "gridcraft-bin",
@@ -358,14 +79,124 @@
       "url_v_prefix": true
     },
     {
-      "package": "deckcraft-bin",
+      "package": "gx",
+      "restricted": false,
+      "build": true,
+      "strategy": "source-tarball",
+      "repo": "pamanloki/gx"
+    },
+    {
+      "package": "helium-browser-bin",
       "restricted": false,
       "build": true,
       "strategy": "binary-asset",
-      "repo": "storytold/deckcraft",
-      "asset": "deckcraft-{version}-linux-x86_64.tar.gz",
-      "quoted_checksum": false,
+      "repo": "imputnet/helium-linux",
+      "asset": "helium-{version}-x86_64_linux.tar.xz",
+      "quoted_checksum": true,
+      "url_v_prefix": false
+    },
+    {
+      "package": "iosevkaku-bin",
+      "restricted": false,
+      "build": true,
+      "strategy": "font",
+      "font": "Iosevka"
+    },
+    {
+      "package": "luciole-bin",
+      "restricted": false,
+      "build": true,
+      "strategy": "source-tarball",
+      "repo": "noctalia-dev/luciole"
+    },
+    {
+      "package": "MacTahoe-icon-theme",
+      "restricted": false,
+      "build": false,
+      "strategy": "source-tarball",
+      "repo": "vinceliuice/MacTahoe-icon-theme",
+      "fallback_tags": true,
+      "dash_strip": true,
+      "set_tag_var": true
+    },
+    {
+      "package": "mangobar",
+      "restricted": false,
+      "build": false,
+      "strategy": "source-tarball",
+      "repo": "mangowm/mangobar",
+      "fallback_tags": true
+    },
+    {
+      "package": "mangowm",
+      "restricted": false,
+      "build": false,
+      "strategy": "source-tarball",
+      "repo": "mangowm/mango"
+    },
+    {
+      "package": "monstar-bin",
+      "restricted": false,
+      "build": true,
+      "strategy": "binary-asset",
+      "repo": "rockorager/monstar",
+      "asset": "monstar-{version}-x86_64-linux.tar.gz",
+      "quoted_checksum": true,
+      "url_v_prefix": true,
+      "tag_pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    {
+      "package": "msttcorefonts",
+      "restricted": true,
+      "build": false,
+      "strategy": "static"
+    },
+    {
+      "package": "niri-bin",
+      "restricted": false,
+      "build": true,
+      "strategy": "source-tarball",
+      "repo": "niri-wm/niri"
+    },
+    {
+      "package": "noctalia-bin",
+      "restricted": false,
+      "build": false,
+      "strategy": "source-tarball",
+      "repo": "noctalia-dev/noctalia",
+      "dash_strip": true,
+      "set_tag_var": true
+    },
+    {
+      "package": "nushell-bin",
+      "restricted": false,
+      "build": true,
+      "strategy": "source-tarball",
+      "repo": "nushell/nushell"
+    },
+    {
+      "package": "omon-font",
+      "restricted": false,
+      "build": true,
+      "strategy": "font",
+      "font": "Omon"
+    },
+    {
+      "package": "onlyoffice",
+      "restricted": true,
+      "build": false,
+      "strategy": "binary-asset",
+      "repo": "ONLYOFFICE/DesktopEditors",
+      "asset": "DesktopEditors-x86_64.AppImage",
+      "quoted_checksum": true,
       "url_v_prefix": true
+    },
+    {
+      "package": "pcsx2",
+      "restricted": false,
+      "build": true,
+      "strategy": "source-tarball",
+      "repo": "PCSX2/pcsx2"
     },
     {
       "package": "pdfcraft-bin",
@@ -378,18 +209,68 @@
       "url_v_prefix": true
     },
     {
-      "package": "gx",
+      "package": "quickshell-bin",
       "restricted": false,
-      "build": true,
-      "strategy": "source-tarball",
-      "repo": "pamanloki/gx"
+      "build": false,
+      "strategy": "gitea",
+      "host": "git.outfoxxed.me",
+      "repo": "quickshell/quickshell"
     },
     {
-      "package": "vx",
+      "package": "scenefx",
       "restricted": false,
       "build": true,
       "strategy": "source-tarball",
-      "repo": "pamanloki/vx"
+      "repo": "wlrfx/scenefx"
+    },
+    {
+      "package": "scroll",
+      "restricted": false,
+      "build": false,
+      "strategy": "source-tarball",
+      "repo": "dawsers/scroll",
+      "fallback_tags": true
+    },
+    {
+      "package": "superfile",
+      "restricted": false,
+      "build": false,
+      "strategy": "source-tarball",
+      "repo": "yorukot/superfile"
+    },
+    {
+      "package": "swayfx-bin",
+      "restricted": false,
+      "build": true,
+      "strategy": "source-tarball",
+      "repo": "WillPower3309/swayfx",
+      "override_of": "swayfx"
+    },
+    {
+      "package": "sxu",
+      "restricted": false,
+      "build": true,
+      "strategy": "source-tarball",
+      "repo": "pamanloki/sxu"
+    },
+    {
+      "package": "Tela-circle-icon-theme",
+      "restricted": false,
+      "build": false,
+      "strategy": "source-tarball",
+      "repo": "vinceliuice/Tela-circle-icon-theme",
+      "fallback_tags": true,
+      "dash_strip": true,
+      "set_tag_var": true
+    },
+    {
+      "package": "telegram-desktop-bin",
+      "restricted": false,
+      "build": true,
+      "strategy": "binary-asset",
+      "repo": "telegramdesktop/tdesktop",
+      "quoted_checksum": false,
+      "redirect_url": "https://telegram.org/dl/desktop/linux"
     },
     {
       "package": "tx",
@@ -399,11 +280,65 @@
       "repo": "pamanloki/tx"
     },
     {
-      "package": "sxu",
+      "package": "umbriel-bin",
+      "restricted": false,
+      "build": true,
+      "strategy": "git-commit",
+      "repo": "noctalia-dev/umbriel"
+    },
+    {
+      "package": "vx",
       "restricted": false,
       "build": true,
       "strategy": "source-tarball",
-      "repo": "pamanloki/sxu"
+      "repo": "pamanloki/vx"
+    },
+    {
+      "package": "WhiteSur-icon-theme",
+      "restricted": false,
+      "build": false,
+      "strategy": "source-tarball",
+      "repo": "vinceliuice/WhiteSur-icon-theme",
+      "fallback_tags": true,
+      "dash_strip": true,
+      "set_tag_var": true
+    },
+    {
+      "package": "wordcraft-bin",
+      "restricted": false,
+      "build": true,
+      "strategy": "binary-asset",
+      "repo": "storytold/wordcraft",
+      "asset": "wordcraft-{version}-linux-x86_64.tar.gz",
+      "quoted_checksum": false,
+      "url_v_prefix": true
+    },
+    {
+      "package": "xdg-desktop-portal-umbriel-bin",
+      "restricted": false,
+      "build": true,
+      "strategy": "git-commit",
+      "repo": "noctalia-dev/xdg-desktop-portal-umbriel"
+    },
+    {
+      "package": "yazi-bin",
+      "restricted": false,
+      "build": true,
+      "strategy": "binary-asset",
+      "repo": "sxyazi/yazi",
+      "asset": "yazi-x86_64-unknown-linux-gnu.zip",
+      "quoted_checksum": false,
+      "url_v_prefix": true
+    },
+    {
+      "package": "zen-browser-bin",
+      "restricted": false,
+      "build": false,
+      "strategy": "binary-asset",
+      "repo": "zen-browser/desktop",
+      "asset": "zen.linux-x86_64.tar.xz",
+      "quoted_checksum": true,
+      "url_v_prefix": false
     }
   ]
 }

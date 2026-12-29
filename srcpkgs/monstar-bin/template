@@ -1,0 +1,29 @@
+# Template file for 'monstar-bin'
+pkgname=monstar-bin
+version=1.5.0
+revision=1
+archs="x86_64"
+depends="dbus"
+short_desc="Wayland terminal emulator based on libghostty (prebuilt)"
+maintainer="solocco"
+license="MIT"
+homepage="https://github.com/rockorager/monstar"
+changelog="https://github.com/rockorager/monstar/releases"
+distfiles="https://github.com/rockorager/monstar/releases/download/v${version}/monstar-${version}-x86_64-linux.tar.gz"
+checksum="6347fc4f00e1d3e9d9b36d24812faad1972b78949d4e580754c61408f7a16c0a"
+# Binary rilis sudah di-strip upstream (-Dstrip=true).
+nostrip=yes
+conflicts="monstar>=0"
+provides="monstar-${version}_${revision}"
+
+if [ "$XBPS_TARGET_LIBC" = musl ]; then
+	broken="prebuilt glibc binary (butuh glibc >= 2.36)"
+fi
+
+do_install() {
+	# Tarball: bin/ share/ LICENSE README.md (folder induk sudah di-strip).
+	vmkdir usr
+	vcopy bin usr
+	vcopy share usr
+	vlicense LICENSE
+}

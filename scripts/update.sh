@@ -341,7 +341,16 @@ binary-asset)
     latest_ver=$(basename "$resolved_url" | grep -oE '[0-9]+(\.[0-9]+)+' | tail -1 || true)
     latest_tag="v${latest_ver}"
   else
-    latest_tag=$(gh_api_soft "repos/${repo}/releases/latest" | jq -r '.tag_name // empty')
+    # Opsional: "tag_pattern" (regex jq) = hanya rilis stabil (bukan draft/
+    # prerelease) yang tag-nya cocok. Perlu buat repo yang juga mem-publish
+    # nightly/engine/android sebagai release, supaya "latest" tidak nyasar.
+    tag_pattern=$(echo "$PKG_JSON" | jq -r '.tag_pattern // empty')
+    if [ -n "$tag_pattern" ]; then
+      latest_tag=$(gh_api_soft "repos/${repo}/releases?per_page=100" |
+        jq -r --arg re "$tag_pattern" 'if type=="array" then ([.[] | select(.draft == false and .prerelease == false and (.tag_name | test($re)))] | .[0].tag_name // empty) else empty end')
+    else
+      latest_tag=$(gh_api_soft "repos/${repo}/releases/latest" | jq -r '.tag_name // empty')
+    fi
     latest_ver="${latest_tag#v}"
   fi
   if [ -z "$latest_ver" ]; then
