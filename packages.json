@@ -144,7 +144,7 @@
     {
       "package": "monstar-bin",
       "restricted": false,
-      "build": true,
+      "build": false,
       "strategy": "binary-asset",
       "repo": "rockorager/monstar",
       "asset": "monstar-{version}-x86_64-linux.tar.gz",
