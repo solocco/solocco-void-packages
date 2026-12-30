@@ -96,6 +96,13 @@
       "url_v_prefix": false
     },
     {
+      "package": "iomic-font",
+      "restricted": false,
+      "build": true,
+      "strategy": "font",
+      "font": "Iomic"
+    },
+    {
       "package": "iosevkaku-bin",
       "restricted": false,
       "build": true,
@@ -177,7 +184,7 @@
     {
       "package": "omon-font",
       "restricted": false,
-      "build": true,
+      "build": false,
       "strategy": "font",
       "font": "Omon"
     },

@@ -1,0 +1,19 @@
+pkgname=iomic-font
+version=34.10.0
+revision=1
+depends="font-util"
+short_desc="Iomic TTF and Nerd Font"
+maintainer="solocco"
+license="OFL-1.1"
+homepage="https://github.com/solocco/my-fonts"
+distfiles="https://github.com/solocco/my-fonts/releases/download/Iomic-v${version}/Iomic-TTF.tar.xz
+ https://github.com/solocco/my-fonts/releases/download/Iomic-v${version}/Iomic-NerdFont.tar.xz"
+checksum="f93ed8ae6e7a12b0b89731bfdf6917d5f46984f321cf9f4547ad27e774191e45
+ 438aae768766c65e3fcf31ef8fe084c7b02fb47f9729886680489cc4ac9a7e34"
+font_dirs="/usr/share/fonts/TTF"
+provides="font:monospace-0_1"
+ 
+do_install() {
+    vmkdir usr/share/fonts/TTF
+    vcopy *.ttf usr/share/fonts/TTF
+}
