@@ -1,0 +1,24 @@
+# Template file for 'ente-cli-bin'
+pkgname=ente-cli-bin
+version=0.4.10
+revision=1
+archs="x86_64"
+short_desc="Ente command-line client for Photos, Auth and Locker (prebuilt)"
+maintainer="solocco"
+license="AGPL-3.0-only"
+homepage="https://ente.com/help/cli/"
+changelog="https://github.com/ente-io/ente/releases?q=ente-cli"
+distfiles="https://github.com/ente-io/ente/releases/download/ente-cli-v${version}/ente-cli-v${version}-linux-amd64.tar.gz"
+checksum="1accf5456a75bad899ea0229b14e80d47a8680e86762c6376eba6dfc484e1cc8"
+conflicts="ente-cli>=0"
+provides="ente-cli-${version}_${revision}"
+
+do_install() {
+	# Tarball cuma berisi satu file: binary statis musl "ente".
+	vbin ente
+
+	for shell in bash fish zsh; do
+		vtargetrun ${DESTDIR}/usr/bin/ente completion ${shell} > ente.${shell}
+		vcompletion ente.${shell} ${shell}
+	done
+}

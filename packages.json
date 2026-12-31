@@ -56,6 +56,17 @@
       "fallback_tags": true
     },
     {
+      "package": "ente-cli-bin",
+      "restricted": false,
+      "build": true,
+      "strategy": "binary-asset",
+      "repo": "ente-io/ente",
+      "asset": "ente-cli-v{version}-linux-amd64.tar.gz",
+      "quoted_checksum": true,
+      "tag_prefix": "ente-cli-v",
+      "tag_pattern": "^ente-cli-v[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    {
       "package": "flavours-bin",
       "restricted": false,
       "build": true,

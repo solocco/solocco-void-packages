@@ -346,12 +346,25 @@ binary-asset)
     # nightly/engine/android sebagai release, supaya "latest" tidak nyasar.
     tag_pattern=$(echo "$PKG_JSON" | jq -r '.tag_pattern // empty')
     if [ -n "$tag_pattern" ]; then
-      latest_tag=$(gh_api_soft "repos/${repo}/releases?per_page=100" |
-        jq -r --arg re "$tag_pattern" 'if type=="array" then ([.[] | select(.draft == false and .prerelease == false and (.tag_name | test($re)))] | .[0].tag_name // empty) else empty end')
+      # Monorepo (mis. ente) bisa punya ratusan rilis produk lain: telusuri
+      # sampai 5 halaman sampai ketemu tag yang cocok.
+      latest_tag=""
+      for page in 1 2 3 4 5; do
+        latest_tag=$(gh_api_soft "repos/${repo}/releases?per_page=100&page=${page}" |
+          jq -r --arg re "$tag_pattern" 'if type=="array" then ([.[] | select(.draft == false and .prerelease == false and (.tag_name | test($re)))] | .[0].tag_name // empty) else empty end')
+        [ -n "$latest_tag" ] && break
+      done
     else
       latest_tag=$(gh_api_soft "repos/${repo}/releases/latest" | jq -r '.tag_name // empty')
     fi
-    latest_ver="${latest_tag#v}"
+    # Opsional: "tag_prefix" (mis. "ente-cli-v") dibuang dari tag untuk
+    # dapat versi, dan tag utuh dipakai di URL unduhan.
+    tag_prefix=$(echo "$PKG_JSON" | jq -r '.tag_prefix // empty')
+    if [ -n "$tag_prefix" ]; then
+      latest_ver="${latest_tag#"$tag_prefix"}"
+    else
+      latest_ver="${latest_tag#v}"
+    fi
   fi
   if [ -z "$latest_ver" ]; then
     echo "Gagal ambil versi terbaru, skip"
@@ -366,7 +379,9 @@ binary-asset)
   fi
 
   asset_name="${asset_template//\{version\}/$latest_ver}"
-  if [ "$url_v_prefix" = "true" ]; then
+  if [ -n "${tag_prefix:-}" ]; then
+    dl_path="${latest_tag}"
+  elif [ "$url_v_prefix" = "true" ]; then
     dl_path="v${latest_ver}"
   else
     dl_path="${latest_ver}"
