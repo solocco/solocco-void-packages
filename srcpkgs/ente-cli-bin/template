@@ -18,7 +18,7 @@ do_install() {
 	vbin ente
 
 	for shell in bash fish zsh; do
-		vtargetrun ${DESTDIR}/usr/bin/ente completion ${shell} > ente.${shell}
+		${DESTDIR}/usr/bin/ente completion ${shell} > ente.${shell}
 		vcompletion ente.${shell} ${shell}
 	done
 }
