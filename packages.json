@@ -56,9 +56,20 @@
       "fallback_tags": true
     },
     {
-      "package": "ente-cli-bin",
+      "package": "ente-auth-bin",
       "restricted": false,
       "build": true,
+      "strategy": "binary-asset",
+      "repo": "ente/ente",
+      "asset": "ente-auth-v{version}-x86_64.deb",
+      "quoted_checksum": false,
+      "tag_prefix": "auth-v",
+      "tag_pattern": "^auth-v[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    {
+      "package": "ente-cli-bin",
+      "restricted": false,
+      "build": false,
       "strategy": "binary-asset",
       "repo": "ente-io/ente",
       "asset": "ente-cli-v{version}-linux-amd64.tar.gz",
