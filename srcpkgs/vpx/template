@@ -1,0 +1,19 @@
+# Template file for 'vpx'
+pkgname=vpx
+version=2.1.0
+revision=1
+build_style=cargo
+short_desc="Small, friendly front-end for XBPS"
+maintainer="solocco <solocco@atomicmail.io>"
+license="MIT"
+homepage="https://github.com/pamanloki/vpx"
+changelog="https://github.com/pamanloki/vpx/releases"
+distfiles="https://github.com/pamanloki/vpx/archive/refs/tags/${version}.tar.gz"
+checksum=acf1f2e4064cde26e692c09edadb3a0742a42e288eba3724247a2b8058996d3f
+
+post_install() {
+	vcompletion shell/bash.sh bash
+	vinstall shell/nushell.nu 644 usr/share/vpx vpx.nu
+	vlicense LICENSE
+	vdoc README.md
+}

@@ -305,11 +305,11 @@
       "repo": "noctalia-dev/umbriel"
     },
     {
-      "package": "vx",
+      "package": "vpx",
       "restricted": false,
       "build": true,
       "strategy": "source-tarball",
-      "repo": "pamanloki/vx"
+      "repo": "pamanloki/vpx"
     },
     {
       "package": "WhiteSur-icon-theme",
