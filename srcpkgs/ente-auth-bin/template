@@ -1,10 +1,10 @@
 # Template file for 'ente-auth-bin'
 pkgname=ente-auth-bin
 version=4.4.27
-revision=2
+revision=3
 only_for_archs="x86_64"
 hostmakedepends="tar"
-depends="gtk+3 libsecret hicolor-icon-theme desktop-file-utils"
+depends="gtk+3 libsecret gnome-keyring hicolor-icon-theme desktop-file-utils"
 short_desc="Open source 2FA authenticator with end-to-end encrypted backups"
 maintainer="rich@bandaholics.cash"
 license="AGPL-3.0-only"
